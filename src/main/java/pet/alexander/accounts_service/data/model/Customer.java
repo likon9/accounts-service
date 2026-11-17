@@ -1,7 +1,7 @@
 package pet.alexander.accounts_service.data.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.Instant;
@@ -10,12 +10,17 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "customers")
-@Data
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @Column(name = "customer_id")
+    private UUID customerId;
 
     @Column(name = "first_name", nullable = false, length = 100)
     private String firstName;
@@ -26,7 +31,7 @@ public class Customer {
     @Column(name = "email", nullable = false, unique = true, length = 254)
     private String email;
 
-    @Column(name = "email", nullable = false, length = 16)
+    @Column(name = "phone", nullable = false, length = 16)
     private String phone;
 
     @Column(name = "birth_date", nullable = false)
@@ -36,8 +41,4 @@ public class Customer {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @PrePersist
-    void onCreate() {
-        createdAt = Instant.now();
-    }
 }

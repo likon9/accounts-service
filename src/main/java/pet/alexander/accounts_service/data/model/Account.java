@@ -1,8 +1,9 @@
 package pet.alexander.accounts_service.data.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import pet.alexander.accounts_service.data.constant.AccountStatus;
 
 import java.math.BigDecimal;
@@ -11,11 +12,16 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "accounts")
-@Data
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Account {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @Column(name = "account_id")
+    private UUID accountId;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
@@ -34,7 +40,7 @@ public class Account {
     @Column(name = "status", nullable = false, length = 16)
     private AccountStatus accountStatus;
 
-    @Column(name = "block_bason", nullable = false, length = 255)
+    @Column(name = "block_reason", length = 255)
     private String blockReason;
 
     @Column(name = "version", nullable = false)
@@ -45,16 +51,7 @@ public class Account {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    @CreationTimestamp
+    @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
-
-    @PrePersist
-    void onCreate() {
-        createdAt = Instant.now();
-    }
-    @PreUpdate
-    void onUpdate() {
-        updatedAt = Instant.now();
-    }
 }

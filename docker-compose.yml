@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: account-db
+    environment:
+      POSTGRES_DB: accounts_db
+      POSTGRES_USER: accounts_db
+      POSTGRES_PASSWORD: accounts_db
+    ports:
+      - "5432:5432"
