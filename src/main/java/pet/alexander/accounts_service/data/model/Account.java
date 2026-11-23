@@ -5,6 +5,7 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import pet.alexander.accounts_service.data.constant.AccountStatus;
+import pet.alexander.accounts_service.data.constant.Currency;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -30,8 +31,9 @@ public class Account {
     @Column(name = "number", nullable = false, unique = true, length = 20)
     private String number;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "currency", nullable = false, length = 3)
-    private String currency;
+    private Currency currency;
 
     @Column(name = "balance", nullable = false)
     private BigDecimal balance;

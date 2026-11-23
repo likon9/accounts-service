@@ -9,5 +9,5 @@ import java.util.UUID;
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, UUID> {
 
-    boolean  findByEmail(String email);
+    boolean existsByEmail(String email);
 }

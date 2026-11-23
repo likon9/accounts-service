@@ -5,7 +5,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 public record CustomerResponseDto(
-        UUID id,
+        UUID customerId,
         String firstName,
         String lastName,
         String email,
