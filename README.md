@@ -1,6 +1,6 @@
 # Accounts Service
 
-Часть проекта Mini Bank: микросервис клиентов, счетов и операций по счетам. Работает вместе с [Transfers Service](https://github.com/likon9/transfer-service).
+Часть проекта Mini Bank: микросервис клиентов, счетов и операций по счетам. Работает вместе с [Transfer Service](https://github.com/likon9/transfer-service).
 
 ## Ключевые моменты
 
