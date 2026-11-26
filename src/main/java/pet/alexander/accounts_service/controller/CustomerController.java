@@ -1,5 +1,7 @@
 package pet.alexander.accounts_service.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -12,6 +14,7 @@ import pet.alexander.accounts_service.service.CustomerService;
 
 import java.util.UUID;
 
+@Tag(name = "Customers", description = "Управление клиентами")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/customers")
@@ -19,6 +22,7 @@ public class CustomerController {
 
     private final CustomerService customerService;
 
+    @Operation(summary = "Создание клиента")
     @PostMapping
     public ResponseEntity<CustomerResponseDto> createCustomer(
             @Valid @RequestBody CreateCustomerRequestDto request) {
@@ -26,11 +30,13 @@ public class CustomerController {
                 .body(customerService.createCustomer(request));
     }
 
+    @Operation(summary = "Получение клиента")
     @GetMapping("/{customerId}")
     public ResponseEntity<CustomerResponseDto> getCustomer(@PathVariable UUID customerId) {
         return ResponseEntity.ok(customerService.getCustomer(customerId));
     }
 
+    @Operation(summary = "Обновление клиента")
     @PatchMapping("/{customerId}")
     public ResponseEntity<CustomerResponseDto> updateCustomer(
             @PathVariable UUID customerId,
