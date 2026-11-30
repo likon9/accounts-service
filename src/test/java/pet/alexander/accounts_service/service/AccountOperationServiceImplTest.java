@@ -46,8 +46,6 @@ class AccountOperationServiceImplTest {
     private final UUID accountId = UUID.randomUUID();
     private final UUID transferId = UUID.randomUUID();
 
-    // ---------- вспомогательные методы ----------
-
     private Account account(AccountStatus status, String balance) {
         return Account.builder()
                 .accountId(accountId)
@@ -83,14 +81,12 @@ class AccountOperationServiceImplTest {
         when(accountOperationMapper.toResponse(any(AccountOperation.class))).thenReturn(response);
     }
 
-    // операция с этим transferId и типом уже есть в базе
     private void givenExisting(AccountOperationType type, AccountOperation op) {
         when(accountOperationRepository
                 .findByAccount_AccountIdAndTransferIdAndAccountOperationType(accountId, transferId, type))
                 .thenReturn(Optional.of(op));
     }
 
-    // компенсации по этому transferId ещё нет
     private void givenNoReversal() {
         when(accountOperationRepository
                 .findByAccount_AccountIdAndTransferIdAndAccountOperationType(
@@ -98,7 +94,6 @@ class AccountOperationServiceImplTest {
                 .thenReturn(Optional.empty());
     }
 
-    // reverse сначала ищет готовую компенсацию (REVERSAL), потом исходную операцию
     private void givenOriginalOperation(AccountOperationType type, AccountOperation op) {
         givenNoReversal();
         givenExisting(type, op);
@@ -108,8 +103,6 @@ class AccountOperationServiceImplTest {
         assertEquals(0, new BigDecimal(expected).compareTo(actual),
                 "expected " + expected + " but was " + actual);
     }
-
-    // ---------- debit ----------
 
     @Test
     void debit_success_decreasesBalanceAndSavesOperation() {
@@ -175,7 +168,6 @@ class AccountOperationServiceImplTest {
     void debit_blockedAccount_throws() {
         givenAccount(account(AccountStatus.BLOCKED, "1000.00"));
 
-        // если в debit у тебя для блокировки другое исключение, замени класс
         assertThrows(AccountAlreadyBlockedException.class,
                 () -> service.debit(accountId, request("10.00", Currency.BYN)));
 
@@ -205,8 +197,6 @@ class AccountOperationServiceImplTest {
         assertThrows(AccountNotFoundException.class,
                 () -> service.debit(accountId, request("10.00", Currency.BYN)));
     }
-
-    // ---------- credit ----------
 
     @Test
     void credit_success_increasesBalanceAndSavesOperation() {
@@ -275,8 +265,6 @@ class AccountOperationServiceImplTest {
         assertThrows(AccountNotFoundException.class,
                 () -> service.credit(accountId, request("50.00", Currency.BYN)));
     }
-
-    // ---------- reverse ----------
 
     @Test
     void reverse_debit_returnsMoneyAndSavesReversal() {
@@ -386,8 +374,6 @@ class AccountOperationServiceImplTest {
         assertThrows(AccountNotFoundException.class,
                 () -> service.reverse(accountId, reverseRequest(AccountOperationType.DEBIT)));
     }
-
-    // ---------- выписка ----------
 
     @Test
     void getAccountTransactions_accountNotFound_throws() {
